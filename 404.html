@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=https://snakebit.io/">
+  <link rel="canonical" href="https://snakebit.io/">
+  <title>SnakeBit has moved</title>
+</head>
+<body>
+  <p>SnakeBit has moved to <a href="https://snakebit.io/">snakebit.io</a>.</p>
+  <script>
+    (async () => {
+      const oldBase = '/snake-game';
+      const oldPath = window.location.pathname;
+      let targetPath = '/';
+
+      if (oldPath === oldBase || oldPath === `${oldBase}/`) {
+        targetPath = '/';
+      } else if (oldPath.startsWith(`${oldBase}/`)) {
+        targetPath = oldPath.slice(oldBase.length);
+      }
+
+      try {
+        const registrations = await navigator.serviceWorker?.getRegistrations?.() || [];
+        await Promise.all(registrations.map(registration => registration.unregister()));
+        const cacheNames = await window.caches?.keys?.() || [];
+        await Promise.all(cacheNames.map(cacheName => window.caches.delete(cacheName)));
+      } catch {
+        // Redirect even if an older browser cannot clear the retired offline cache.
+      }
+
+      const destination = new URL(targetPath, 'https://snakebit.io');
+      destination.search = window.location.search;
+      destination.hash = window.location.hash;
+      window.location.replace(destination.href);
+    })();
+  </script>
+</body>
+</html>
